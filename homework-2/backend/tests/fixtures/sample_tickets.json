@@ -1,0 +1,407 @@
+[
+  {
+    "customer_id": "CUST-5492",
+    "customer_email": "olga.ivanova@mail.test",
+    "customer_name": "Olga Ivanova",
+    "subject": "Can't access my account after password reset",
+    "description": "I can't access my account. The password reset email arrives, but login still fails with \"invalid credentials\".",
+    "category": "account_access",
+    "priority": "urgent",
+    "status": "resolved",
+    "assigned_to": null,
+    "tags": [
+      "account",
+      "web"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Edge 131",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "CUST-9744",
+    "customer_email": "iris.novak@example.com",
+    "customer_name": "Iris Novak",
+    "subject": "2FA codes not accepted",
+    "description": "My 2FA verification code is rejected every time I try to sign in. This is blocking my work, please help asap.",
+    "category": "account_access",
+    "priority": "high",
+    "status": "closed",
+    "assigned_to": null,
+    "tags": [
+      "account",
+      "enterprise"
+    ],
+    "metadata": {
+      "source": "api",
+      "browser": "Chrome 131",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "CUST-5211",
+    "customer_email": "anna.haddad@mail.test",
+    "customer_name": "Anna Haddad",
+    "subject": "Locked out after several login attempts",
+    "description": "I was locked out after entering the wrong password a few times. How long until I can log in again?",
+    "category": "account_access",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": "agent.alice",
+    "tags": [
+      "account"
+    ],
+    "metadata": {
+      "source": "api",
+      "browser": "Chrome 131",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "CUST-5746",
+    "customer_email": "tara.novak@example.com",
+    "customer_name": "Tara Novak",
+    "subject": "Possible security issue with my login",
+    "description": "I got a login notification from another country. This looks like a security problem, please lock my account.",
+    "category": "account_access",
+    "priority": "urgent",
+    "status": "waiting_customer",
+    "assigned_to": null,
+    "tags": [
+      "account",
+      "follow-up",
+      "vip"
+    ],
+    "metadata": {
+      "source": "web_form",
+      "browser": "Edge 131",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "CUST-8549",
+    "customer_email": "quinn.mueller@company.org",
+    "customer_name": "Quinn Müller",
+    "subject": "Production down - dashboard returns 500 error",
+    "description": "Our production down since 9am: every dashboard page shows a 500 error and the API times out.",
+    "category": "technical_issue",
+    "priority": "urgent",
+    "status": "in_progress",
+    "assigned_to": null,
+    "tags": [
+      "technical",
+      "vip",
+      "eu"
+    ],
+    "metadata": {
+      "source": "phone",
+      "browser": null,
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "CUST-4143",
+    "customer_email": "quinn.chen@example.com",
+    "customer_name": "Quinn Chen",
+    "subject": "Mobile app crashes on startup",
+    "description": "The app crashes immediately after the splash screen. This is important for our field team.",
+    "category": "technical_issue",
+    "priority": "high",
+    "status": "closed",
+    "assigned_to": null,
+    "tags": [
+      "technical",
+      "follow-up"
+    ],
+    "metadata": {
+      "source": "email",
+      "browser": "Firefox 133",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "CUST-7418",
+    "customer_email": "rosa.haddad@acme.io",
+    "customer_name": "Rosa Haddad",
+    "subject": "Report export is very slow",
+    "description": "Exporting the monthly report is slow and sometimes fails with a timeout error after a few minutes.",
+    "category": "technical_issue",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "technical",
+      "enterprise"
+    ],
+    "metadata": {
+      "source": "api",
+      "browser": "Firefox 133",
+      "device_type": "mobile"
+    }
+  },
+  {
+    "customer_id": "CUST-4772",
+    "customer_email": "anna.garcia@mail.test",
+    "customer_name": "Anna Garcia",
+    "subject": "Minor glitch in notification panel",
+    "description": "A minor issue: the notification panel freezes for a second when opened, then works fine.",
+    "category": "technical_issue",
+    "priority": "low",
+    "status": "resolved",
+    "assigned_to": "agent.alice",
+    "tags": [
+      "technical",
+      "enterprise"
+    ],
+    "metadata": {
+      "source": "phone",
+      "browser": null,
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "CUST-6827",
+    "customer_email": "farid.smith@mail.test",
+    "customer_name": "Farid Smith",
+    "subject": "Charged twice for subscription",
+    "description": "I was charged twice for my subscription this month. Please refund the duplicate payment asap.",
+    "category": "billing_question",
+    "priority": "high",
+    "status": "new",
+    "assigned_to": "agent.bob",
+    "tags": [
+      "billing",
+      "vip",
+      "eu"
+    ],
+    "metadata": {
+      "source": "chat",
+      "browser": "Chrome 131",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "CUST-1258",
+    "customer_email": "olga.haddad@company.org",
+    "customer_name": "Olga Haddad",
+    "subject": "Need a copy of last invoice",
+    "description": "Could you send me the invoice for October? I need the receipt for our accounting department.",
+    "category": "billing_question",
+    "priority": "medium",
+    "status": "in_progress",
+    "assigned_to": "agent.bob",
+    "tags": [
+      "billing",
+      "vip",
+      "web"
+    ],
+    "metadata": {
+      "source": "chat",
+      "browser": "Edge 131",
+      "device_type": "mobile"
+    }
+  },
+  {
+    "customer_id": "CUST-5148",
+    "customer_email": "kira.smith@company.org",
+    "customer_name": "Kira Smith",
+    "subject": "Question about pricing for annual plan",
+    "description": "What is the pricing difference between monthly and annual billing? Is there a discount for paying by credit card?",
+    "category": "billing_question",
+    "priority": "medium",
+    "status": "in_progress",
+    "assigned_to": null,
+    "tags": [
+      "billing",
+      "mobile"
+    ],
+    "metadata": {
+      "source": "phone",
+      "browser": null,
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "CUST-8397",
+    "customer_email": "sam.chen@example.com",
+    "customer_name": "Sam Chen",
+    "subject": "Typo on invoice address",
+    "description": "Just a cosmetic thing: there is a typo in the company name on my invoice. Not urgent at all.",
+    "category": "billing_question",
+    "priority": "low",
+    "status": "closed",
+    "assigned_to": null,
+    "tags": [
+      "billing"
+    ],
+    "metadata": {
+      "source": "api",
+      "browser": "Edge 131",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "CUST-9043",
+    "customer_email": "grace.rossi@mail.test",
+    "customer_name": "Grace Rossi",
+    "subject": "Suggestion: dark mode",
+    "description": "It would be nice to have a dark mode. Just a suggestion for a future enhancement.",
+    "category": "feature_request",
+    "priority": "low",
+    "status": "in_progress",
+    "assigned_to": "agent.chen",
+    "tags": [
+      "feature",
+      "trial",
+      "mobile"
+    ],
+    "metadata": {
+      "source": "phone",
+      "browser": null,
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "CUST-3797",
+    "customer_email": "kira.novak@acme.io",
+    "customer_name": "Kira Novak",
+    "subject": "Add support for CSV export of tickets",
+    "description": "We would like an export feature for tickets in CSV format so we can build our own reports.",
+    "category": "feature_request",
+    "priority": "medium",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "feature"
+    ],
+    "metadata": {
+      "source": "web_form",
+      "browser": "Edge 131",
+      "device_type": "desktop"
+    }
+  },
+  {
+    "customer_id": "CUST-4341",
+    "customer_email": "elena.smith@acme.io",
+    "customer_name": "Elena Smith",
+    "subject": "Feature request: SSO with Okta",
+    "description": "We need single sign-on via Okta as a feature. It is important for our compliance audit next month.",
+    "category": "feature_request",
+    "priority": "high",
+    "status": "new",
+    "assigned_to": "agent.bob",
+    "tags": [
+      "feature",
+      "eu",
+      "web"
+    ],
+    "metadata": {
+      "source": "chat",
+      "browser": "Safari 18",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "CUST-6295",
+    "customer_email": "david.chen@company.org",
+    "customer_name": "David Chen",
+    "subject": "Improvement idea for search filters",
+    "description": "A small improvement: it would be great to save search filters. Minor, nice to have.",
+    "category": "feature_request",
+    "priority": "low",
+    "status": "new",
+    "assigned_to": "agent.bob",
+    "tags": [
+      "feature",
+      "mobile",
+      "trial"
+    ],
+    "metadata": {
+      "source": "web_form",
+      "browser": "Chrome 131",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "CUST-5810",
+    "customer_email": "anna.garcia@company.org",
+    "customer_name": "Anna Garcia",
+    "subject": "Bug: saved filters disappear after refresh",
+    "description": "Steps to reproduce: 1) create a filter 2) save it 3) refresh the page. Expected behavior: filter is kept. Actual behavior: it is gone. Blocking our team.",
+    "category": "bug_report",
+    "priority": "high",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "bug",
+      "follow-up"
+    ],
+    "metadata": {
+      "source": "web_form",
+      "browser": "Safari 18",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "CUST-8468",
+    "customer_email": "carla.okafor@company.org",
+    "customer_name": "Carla Okafor",
+    "subject": "Date picker shows wrong month",
+    "description": "Steps to reproduce: open the date picker on the 31st. Expected result: current month. Actual result: next month is shown.",
+    "category": "bug_report",
+    "priority": "medium",
+    "status": "waiting_customer",
+    "assigned_to": "agent.bob",
+    "tags": [
+      "bug",
+      "enterprise"
+    ],
+    "metadata": {
+      "source": "chat",
+      "browser": "Firefox 133",
+      "device_type": "tablet"
+    }
+  },
+  {
+    "customer_id": "CUST-8636",
+    "customer_email": "carla.mueller@example.com",
+    "customer_name": "Carla Müller",
+    "subject": "Cosmetic bug in footer alignment",
+    "description": "Minor cosmetic bug: the footer is misaligned on wide screens. Reproduce by resizing the window past 1600px.",
+    "category": "bug_report",
+    "priority": "low",
+    "status": "new",
+    "assigned_to": null,
+    "tags": [
+      "bug",
+      "eu",
+      "vip"
+    ],
+    "metadata": {
+      "source": "web_form",
+      "browser": "Edge 131",
+      "device_type": "mobile"
+    }
+  },
+  {
+    "customer_id": "CUST-7139",
+    "customer_email": "iris.chen@mail.test",
+    "customer_name": "Iris Chen",
+    "subject": "Critical regression in payment form",
+    "description": "Critical regression since the last release. Steps to reproduce: submit the form twice. Expected: one order. Actual: two orders.",
+    "category": "bug_report",
+    "priority": "urgent",
+    "status": "in_progress",
+    "assigned_to": "agent.bob",
+    "tags": [
+      "bug",
+      "mobile"
+    ],
+    "metadata": {
+      "source": "chat",
+      "browser": "Edge 131",
+      "device_type": "desktop"
+    }
+  }
+]

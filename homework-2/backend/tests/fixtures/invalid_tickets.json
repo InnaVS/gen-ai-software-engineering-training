@@ -1,0 +1,34 @@
+[
+  {
+    "customer_id": "CUST-1",
+    "customer_email": "valid.user@example.com",
+    "customer_name": "Valid User",
+    "subject": "Valid ticket",
+    "description": "This record is valid and should be imported."
+  },
+  {
+    "customer_id": "CUST-2",
+    "customer_email": "missing-at-sign.example.com",
+    "customer_name": "Bad Email",
+    "subject": "Bad email",
+    "description": "The customer email is not a valid address."
+  },
+  {
+    "customer_id": "CUST-3",
+    "customer_email": "types@example.com",
+    "customer_name": "Wrong Types",
+    "subject": "Wrong field types",
+    "description": "Tags must be an array of strings and metadata an object.",
+    "tags": "not-an-array",
+    "metadata": { "source": "carrier_pigeon", "device_type": "smartwatch" }
+  },
+  {
+    "customer_id": "CUST-4",
+    "customer_email": "enum@example.com",
+    "customer_name": "Bad Status",
+    "subject": "",
+    "description": "Too short",
+    "status": "archived"
+  },
+  "this is not a ticket object"
+]

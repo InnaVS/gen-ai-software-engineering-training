@@ -1,0 +1,7 @@
+customer_id,customer_email,customer_name,subject,description,category,priority,status,assigned_to,tags,source,browser,device_type
+CUST-1,valid.user@example.com,Valid User,Valid ticket,This row is valid and should be imported.,other,medium,new,,ok,email,Chrome 131,desktop
+CUST-2,not-an-email,Bad Email,Bad email,The customer email has no at-sign or domain.,other,medium,new,,,email,,desktop
+CUST-3,short@example.com,Short Desc,Too short,short,other,low,new,,,web_form,,mobile
+CUST-4,enum@example.com,Bad Enums,Invalid enums,Category priority and status values are not allowed.,printer,super_high,open,,,fax,,watch
+,missing@example.com,,Missing fields,Customer id and name are missing in this row.,other,medium,new,,,api,,tablet
+CUST-6,long@example.com,Long Subject,Subject that is way too long xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,The subject of this row exceeds two hundred characters.,other,medium,new,,,chat,,desktop

@@ -52,9 +52,14 @@ function escapeRegExp(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-/** Match whole words/phrases only, so "bug" does not fire on "debugging". */
+/**
+ * Match whole words/phrases only, so "bug" does not fire on "debugging".
+ * A keyword directly negated ("not urgent", "no security issue") is ignored.
+ */
 function findKeywords(text, keywords) {
-  return keywords.filter((kw) => new RegExp(`(^|[^a-z0-9])${escapeRegExp(kw)}($|[^a-z0-9])`).test(text));
+  return keywords.filter((kw) => new RegExp(
+    `(?<!\\b(?:not|no|never)\\s)(?<![a-z0-9])${escapeRegExp(kw)}(?![a-z0-9])`,
+  ).test(text));
 }
 
 function round2(n) {

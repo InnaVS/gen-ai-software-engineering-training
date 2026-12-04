@@ -1,0 +1,5 @@
+[
+  {
+    "customer_id": "CUST-1",
+    "customer_email": "a@example.com",
+    "subject": "Truncated file"

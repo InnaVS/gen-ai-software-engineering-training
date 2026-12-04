@@ -1,0 +1,605 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tickets>
+  <ticket>
+    <customer_id>CUST-5380</customer_id>
+    <customer_email>olga.smith@example.com</customer_email>
+    <customer_name>Olga Smith</customer_name>
+    <subject>Can't access my account after password reset</subject>
+    <description>I can't access my account. The password reset email arrives, but login still fails with &quot;invalid credentials&quot;.</description>
+    <category>account_access</category>
+    <priority>urgent</priority>
+    <status>new</status>
+    <assigned_to>agent.alice</assigned_to>
+    <tags>
+      <tag>account</tag>
+      <tag>vip</tag>
+    </tags>
+    <metadata>
+      <source>api</source>
+      <browser>Chrome 131</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-3580</customer_id>
+    <customer_email>olga.mueller@company.org</customer_email>
+    <customer_name>Olga Müller</customer_name>
+    <subject>2FA codes not accepted</subject>
+    <description>My 2FA verification code is rejected every time I try to sign in. This is blocking my work, please help asap.</description>
+    <category>account_access</category>
+    <priority>high</priority>
+    <status>in_progress</status>
+    <assigned_to>agent.chen</assigned_to>
+    <tags>
+      <tag>account</tag>
+      <tag>follow-up</tag>
+      <tag>trial</tag>
+    </tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Safari 18</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-2388</customer_id>
+    <customer_email>rosa.ivanova@mail.test</customer_email>
+    <customer_name>Rosa Ivanova</customer_name>
+    <subject>Locked out after several login attempts</subject>
+    <description>I was locked out after entering the wrong password a few times. How long until I can log in again?</description>
+    <category>account_access</category>
+    <priority>medium</priority>
+    <status>resolved</status>
+    <assigned_to/>
+    <tags>
+      <tag>account</tag>
+      <tag>us</tag>
+      <tag>mobile</tag>
+    </tags>
+    <metadata>
+      <source>phone</source>
+      <browser/>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-6235</customer_id>
+    <customer_email>jonas.novak@example.com</customer_email>
+    <customer_name>Jonas Novak</customer_name>
+    <subject>Possible security issue with my login</subject>
+    <description>I got a login notification from another country. This looks like a security problem, please lock my account.</description>
+    <category>account_access</category>
+    <priority>urgent</priority>
+    <status>new</status>
+    <assigned_to>agent.alice</assigned_to>
+    <tags>
+      <tag>account</tag>
+      <tag>eu</tag>
+    </tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Edge 131</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-4350</customer_id>
+    <customer_email>jonas.mueller@company.org</customer_email>
+    <customer_name>Jonas Müller</customer_name>
+    <subject>Production down - dashboard returns 500 error</subject>
+    <description>Our production down since 9am: every dashboard page shows a 500 error and the API times out.</description>
+    <category>technical_issue</category>
+    <priority>urgent</priority>
+    <status>waiting_customer</status>
+    <assigned_to>agent.alice</assigned_to>
+    <tags>
+      <tag>technical</tag>
+      <tag>us</tag>
+    </tags>
+    <metadata>
+      <source>api</source>
+      <browser>Edge 131</browser>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-5838</customer_id>
+    <customer_email>olga.okafor@acme.io</customer_email>
+    <customer_name>Olga Okafor</customer_name>
+    <subject>Mobile app crashes on startup</subject>
+    <description>The app crashes immediately after the splash screen. This is important for our field team.</description>
+    <category>technical_issue</category>
+    <priority>high</priority>
+    <status>new</status>
+    <assigned_to>agent.alice</assigned_to>
+    <tags>
+      <tag>technical</tag>
+    </tags>
+    <metadata>
+      <source>phone</source>
+      <browser/>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-9573</customer_id>
+    <customer_email>jonas.chen@company.org</customer_email>
+    <customer_name>Jonas Chen</customer_name>
+    <subject>Report export is very slow</subject>
+    <description>Exporting the monthly report is slow and sometimes fails with a timeout error after a few minutes.</description>
+    <category>technical_issue</category>
+    <priority>medium</priority>
+    <status>resolved</status>
+    <assigned_to>agent.bob</assigned_to>
+    <tags>
+      <tag>technical</tag>
+    </tags>
+    <metadata>
+      <source>api</source>
+      <browser>Chrome 131</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-9822</customer_id>
+    <customer_email>david.okafor@company.org</customer_email>
+    <customer_name>David Okafor</customer_name>
+    <subject>Minor glitch in notification panel</subject>
+    <description>A minor issue: the notification panel freezes for a second when opened, then works fine.</description>
+    <category>technical_issue</category>
+    <priority>low</priority>
+    <status>closed</status>
+    <assigned_to>agent.chen</assigned_to>
+    <tags>
+      <tag>technical</tag>
+      <tag>web</tag>
+      <tag>follow-up</tag>
+    </tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Edge 131</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-5926</customer_id>
+    <customer_email>mia.haddad@mail.test</customer_email>
+    <customer_name>Mia Haddad</customer_name>
+    <subject>Charged twice for subscription</subject>
+    <description>I was charged twice for my subscription this month. Please refund the duplicate payment asap.</description>
+    <category>billing_question</category>
+    <priority>high</priority>
+    <status>closed</status>
+    <assigned_to/>
+    <tags>
+      <tag>billing</tag>
+      <tag>web</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Edge 131</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-9940</customer_id>
+    <customer_email>iris.novak@company.org</customer_email>
+    <customer_name>Iris Novak</customer_name>
+    <subject>Need a copy of last invoice</subject>
+    <description>Could you send me the invoice for October? I need the receipt for our accounting department.</description>
+    <category>billing_question</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <assigned_to/>
+    <tags>
+      <tag>billing</tag>
+    </tags>
+    <metadata>
+      <source>web_form</source>
+      <browser>Chrome 131</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-2150</customer_id>
+    <customer_email>mia.novak@company.org</customer_email>
+    <customer_name>Mia Novak</customer_name>
+    <subject>Question about pricing for annual plan</subject>
+    <description>What is the pricing difference between monthly and annual billing? Is there a discount for paying by credit card?</description>
+    <category>billing_question</category>
+    <priority>medium</priority>
+    <status>waiting_customer</status>
+    <assigned_to>agent.alice</assigned_to>
+    <tags>
+      <tag>billing</tag>
+    </tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Safari 18</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-4936</customer_id>
+    <customer_email>tara.smith@company.org</customer_email>
+    <customer_name>Tara Smith</customer_name>
+    <subject>Typo on invoice address</subject>
+    <description>Just a cosmetic thing: there is a typo in the company name on my invoice. Not urgent at all.</description>
+    <category>billing_question</category>
+    <priority>low</priority>
+    <status>new</status>
+    <assigned_to>agent.bob</assigned_to>
+    <tags>
+      <tag>billing</tag>
+      <tag>enterprise</tag>
+    </tags>
+    <metadata>
+      <source>phone</source>
+      <browser/>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-1709</customer_id>
+    <customer_email>jonas.rossi@example.com</customer_email>
+    <customer_name>Jonas Rossi</customer_name>
+    <subject>Suggestion: dark mode</subject>
+    <description>It would be nice to have a dark mode. Just a suggestion for a future enhancement.</description>
+    <category>feature_request</category>
+    <priority>low</priority>
+    <status>new</status>
+    <assigned_to/>
+    <tags>
+      <tag>feature</tag>
+      <tag>mobile</tag>
+      <tag>trial</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Edge 131</browser>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-2146</customer_id>
+    <customer_email>quinn.ivanova@mail.test</customer_email>
+    <customer_name>Quinn Ivanova</customer_name>
+    <subject>Add support for CSV export of tickets</subject>
+    <description>We would like an export feature for tickets in CSV format so we can build our own reports.</description>
+    <category>feature_request</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <assigned_to/>
+    <tags>
+      <tag>feature</tag>
+    </tags>
+    <metadata>
+      <source>web_form</source>
+      <browser>Safari 18</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-3521</customer_id>
+    <customer_email>hugo.haddad@example.com</customer_email>
+    <customer_name>Hugo Haddad</customer_name>
+    <subject>Feature request: SSO with Okta</subject>
+    <description>We need single sign-on via Okta as a feature. It is important for our compliance audit next month.</description>
+    <category>feature_request</category>
+    <priority>high</priority>
+    <status>resolved</status>
+    <assigned_to/>
+    <tags>
+      <tag>feature</tag>
+    </tags>
+    <metadata>
+      <source>phone</source>
+      <browser/>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-8319</customer_id>
+    <customer_email>hugo.haddad@example.com</customer_email>
+    <customer_name>Hugo Haddad</customer_name>
+    <subject>Improvement idea for search filters</subject>
+    <description>A small improvement: it would be great to save search filters. Minor, nice to have.</description>
+    <category>feature_request</category>
+    <priority>low</priority>
+    <status>closed</status>
+    <assigned_to/>
+    <tags>
+      <tag>feature</tag>
+      <tag>web</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Chrome 131</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-6672</customer_id>
+    <customer_email>jonas.okafor@acme.io</customer_email>
+    <customer_name>Jonas Okafor</customer_name>
+    <subject>Bug: saved filters disappear after refresh</subject>
+    <description>Steps to reproduce: 1) create a filter 2) save it 3) refresh the page. Expected behavior: filter is kept. Actual behavior: it is gone. Blocking our team.</description>
+    <category>bug_report</category>
+    <priority>high</priority>
+    <status>closed</status>
+    <assigned_to>agent.bob</assigned_to>
+    <tags>
+      <tag>bug</tag>
+      <tag>web</tag>
+    </tags>
+    <metadata>
+      <source>phone</source>
+      <browser/>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-2899</customer_id>
+    <customer_email>leo.haddad@company.org</customer_email>
+    <customer_name>Leo Haddad</customer_name>
+    <subject>Date picker shows wrong month</subject>
+    <description>Steps to reproduce: open the date picker on the 31st. Expected result: current month. Actual result: next month is shown.</description>
+    <category>bug_report</category>
+    <priority>medium</priority>
+    <status>closed</status>
+    <assigned_to/>
+    <tags>
+      <tag>bug</tag>
+      <tag>enterprise</tag>
+    </tags>
+    <metadata>
+      <source>api</source>
+      <browser>Edge 131</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-4790</customer_id>
+    <customer_email>grace.garcia@acme.io</customer_email>
+    <customer_name>Grace Garcia</customer_name>
+    <subject>Cosmetic bug in footer alignment</subject>
+    <description>Minor cosmetic bug: the footer is misaligned on wide screens. Reproduce by resizing the window past 1600px.</description>
+    <category>bug_report</category>
+    <priority>low</priority>
+    <status>in_progress</status>
+    <assigned_to/>
+    <tags>
+      <tag>bug</tag>
+      <tag>eu</tag>
+      <tag>mobile</tag>
+    </tags>
+    <metadata>
+      <source>phone</source>
+      <browser/>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-9385</customer_id>
+    <customer_email>hugo.okafor@acme.io</customer_email>
+    <customer_name>Hugo Okafor</customer_name>
+    <subject>Critical regression in payment form</subject>
+    <description>Critical regression since the last release. Steps to reproduce: submit the form twice. Expected: one order. Actual: two orders.</description>
+    <category>bug_report</category>
+    <priority>urgent</priority>
+    <status>resolved</status>
+    <assigned_to/>
+    <tags>
+      <tag>bug</tag>
+      <tag>us</tag>
+      <tag>mobile</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Chrome 131</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-3317</customer_id>
+    <customer_email>elena.okafor@acme.io</customer_email>
+    <customer_name>Elena Okafor</customer_name>
+    <subject>General question about your company</subject>
+    <description>Hello, do you have an office in Berlin where we could meet your team in person?</description>
+    <category>other</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <assigned_to>agent.alice</assigned_to>
+    <tags>
+      <tag>other</tag>
+      <tag>follow-up</tag>
+      <tag>trial</tag>
+    </tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Safari 18</browser>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-7413</customer_id>
+    <customer_email>pavel.smith@company.org</customer_email>
+    <customer_name>Pavel Smith</customer_name>
+    <subject>Thank you for the help yesterday</subject>
+    <description>Just wanted to say thank you to Maria for the quick answer to my question yesterday.</description>
+    <category>other</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <assigned_to/>
+    <tags>
+      <tag>other</tag>
+      <tag>enterprise</tag>
+      <tag>follow-up</tag>
+    </tags>
+    <metadata>
+      <source>phone</source>
+      <browser/>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-7318</customer_id>
+    <customer_email>leo.chen@company.org</customer_email>
+    <customer_name>Leo Chen</customer_name>
+    <subject>Can't access my account after password reset</subject>
+    <description>I can't access my account. The password reset email arrives, but login still fails with &quot;invalid credentials&quot;.</description>
+    <category>account_access</category>
+    <priority>urgent</priority>
+    <status>resolved</status>
+    <assigned_to>agent.chen</assigned_to>
+    <tags>
+      <tag>account</tag>
+      <tag>web</tag>
+      <tag>vip</tag>
+    </tags>
+    <metadata>
+      <source>api</source>
+      <browser>Edge 131</browser>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-6235</customer_id>
+    <customer_email>quinn.smith@acme.io</customer_email>
+    <customer_name>Quinn Smith</customer_name>
+    <subject>2FA codes not accepted</subject>
+    <description>My 2FA verification code is rejected every time I try to sign in. This is blocking my work, please help asap.</description>
+    <category>account_access</category>
+    <priority>high</priority>
+    <status>resolved</status>
+    <assigned_to/>
+    <tags>
+      <tag>account</tag>
+      <tag>web</tag>
+    </tags>
+    <metadata>
+      <source>api</source>
+      <browser>Safari 18</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-6260</customer_id>
+    <customer_email>david.smith@company.org</customer_email>
+    <customer_name>David Smith</customer_name>
+    <subject>Locked out after several login attempts</subject>
+    <description>I was locked out after entering the wrong password a few times. How long until I can log in again?</description>
+    <category>account_access</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <assigned_to/>
+    <tags>
+      <tag>account</tag>
+      <tag>eu</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Firefox 133</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-7551</customer_id>
+    <customer_email>grace.kowalski@mail.test</customer_email>
+    <customer_name>Grace Kowalski</customer_name>
+    <subject>Possible security issue with my login</subject>
+    <description>I got a login notification from another country. This looks like a security problem, please lock my account.</description>
+    <category>account_access</category>
+    <priority>urgent</priority>
+    <status>closed</status>
+    <assigned_to>agent.chen</assigned_to>
+    <tags>
+      <tag>account</tag>
+      <tag>trial</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Safari 18</browser>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-4329</customer_id>
+    <customer_email>pavel.novak@mail.test</customer_email>
+    <customer_name>Pavel Novak</customer_name>
+    <subject>Production down - dashboard returns 500 error</subject>
+    <description>Our production down since 9am: every dashboard page shows a 500 error and the API times out.</description>
+    <category>technical_issue</category>
+    <priority>urgent</priority>
+    <status>new</status>
+    <assigned_to>agent.bob</assigned_to>
+    <tags>
+      <tag>technical</tag>
+    </tags>
+    <metadata>
+      <source>chat</source>
+      <browser>Edge 131</browser>
+      <device_type>mobile</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-7913</customer_id>
+    <customer_email>kira.ivanova@company.org</customer_email>
+    <customer_name>Kira Ivanova</customer_name>
+    <subject>Mobile app crashes on startup</subject>
+    <description>The app crashes immediately after the splash screen. This is important for our field team.</description>
+    <category>technical_issue</category>
+    <priority>high</priority>
+    <status>closed</status>
+    <assigned_to>agent.alice</assigned_to>
+    <tags>
+      <tag>technical</tag>
+      <tag>vip</tag>
+    </tags>
+    <metadata>
+      <source>api</source>
+      <browser>Chrome 131</browser>
+      <device_type>tablet</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-2828</customer_id>
+    <customer_email>david.mueller@acme.io</customer_email>
+    <customer_name>David Müller</customer_name>
+    <subject>Report export is very slow</subject>
+    <description>Exporting the monthly report is slow and sometimes fails with a timeout error after a few minutes.</description>
+    <category>technical_issue</category>
+    <priority>medium</priority>
+    <status>new</status>
+    <assigned_to/>
+    <tags>
+      <tag>technical</tag>
+      <tag>web</tag>
+    </tags>
+    <metadata>
+      <source>api</source>
+      <browser>Safari 18</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-1092</customer_id>
+    <customer_email>farid.novak@example.com</customer_email>
+    <customer_name>Farid Novak</customer_name>
+    <subject>Minor glitch in notification panel</subject>
+    <description>A minor issue: the notification panel freezes for a second when opened, then works fine.</description>
+    <category>technical_issue</category>
+    <priority>low</priority>
+    <status>new</status>
+    <assigned_to>agent.alice</assigned_to>
+    <tags>
+      <tag>technical</tag>
+      <tag>us</tag>
+    </tags>
+    <metadata>
+      <source>email</source>
+      <browser>Safari 18</browser>
+      <device_type>desktop</device_type>
+    </metadata>
+  </ticket>
+</tickets>
