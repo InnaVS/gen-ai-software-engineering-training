@@ -95,7 +95,7 @@ curl -s 'http://localhost:3000/tickets?category=technical_issue&priority=urgent'
 | `created_at` | string (ISO 8601 UTC) | server-owned | Set on creation. | now |
 | `updated_at` | string (ISO 8601 UTC) | server-owned | Set on every update and on every classification. | now |
 | `resolved_at` | string (ISO 8601 UTC) or `null` | server-owned | See [`resolved_at` rules](#server-owned-fields-and-resolved_at). | `null`, or now if created as `resolved`/`closed` |
-| `assigned_to` | string or `null` | no | Any string, or `null`. | `null` |
+| `assigned_to` | string or `null` | no | Any string, or `null`. A blank string means unassigned and is stored as `null`. | `null` |
 | `tags` | array of strings | no | Every element must be a string. | `[]` |
 | `metadata` | object | no | See [Metadata object](#metadata-object). | `{"source": "api", "browser": null, "device_type": null}` |
 | `classification` | object or `null` | server-owned | See [Classification object](#classification-object). `null` until the ticket is auto-classified. | `null` |
@@ -590,7 +590,7 @@ curl -s http://localhost:3000/tickets/9e74c045-0821-4a84-93cc-4797b35f40d4
 
 ### PUT /tickets/:id
 
-Partially update a ticket. Only the fields you send are changed; everything else is kept. `metadata` is merged key by key with the existing metadata. Sending `null` for `assigned_to` unassigns the ticket. The merged ticket is validated with the same [rules](#validation-rules) as on create, so e.g. `"subject": ""` is rejected. Server-owned fields are ignored. `updated_at` is always refreshed, and `resolved_at` follows the [status rules](#server-owned-fields-and-resolved_at).
+Partially update a ticket. Only the fields you send are changed; everything else is kept. `metadata` is merged key by key with the existing metadata. Sending `null` or a blank string for `assigned_to` unassigns the ticket (stored as `null`). The merged ticket is validated with the same [rules](#validation-rules) as on create, so e.g. `"subject": ""` is rejected. Server-owned fields are ignored. `updated_at` is always refreshed, and `resolved_at` follows the [status rules](#server-owned-fields-and-resolved_at).
 
 **Manual override.** If the ticket has a `classification` and the request changes `category` and/or `priority` to a value different from the current one:
 
@@ -598,7 +598,7 @@ Partially update a ticket. Only the fields you send are changed; everything else
 - the changed field names are added to `classification.overridden_fields`;
 - a `manual_override` entry is written to the [classification log](#classification-log-entry).
 
-Sending the same value as the current one is not an override. On a ticket that has never been classified, changing category/priority is a plain update.
+Sending the same value as the current one is not an override (values are trimmed first, so `" high "` equals `"high"`). On a ticket that has never been classified, changing category/priority is a plain update.
 
 **Path parameters**
 
@@ -874,7 +874,12 @@ CUST-7825,leo.rossi@example.com,Leo Rossi,Locked out after several login attempt
 
 ### JSON
 
-Either a top-level array of ticket objects or an object with a `tickets` array. Records use the same shape as the `POST /tickets` body: `tags` must be a JSON array of strings, and metadata must be a nested `metadata` object (flat `source` / `browser` / `device_type` keys, which work in CSV and XML, are **not** read from JSON records). A record that is not an object is reported with `{"field": "body", "message": "Ticket must be a JSON object"}`.
+Either a top-level array of ticket objects or an object with a `tickets` array. Records use the same shape as the `POST /tickets` body. For consistency with CSV and XML, two shortcuts are also accepted:
+
+- flat `source` / `browser` / `device_type` keys (or `metadata_source` etc.) are moved into `metadata`; values already in a nested `metadata` object take precedence;
+- `tags` may be a string separated by `;`, `|` or `,` (`"vip; eu"` → `["vip", "eu"]`).
+
+Other value types are kept as sent, so wrong types (e.g. `"tags": 42`) are still reported by validation. A record that is not an object is reported with `{"field": "body", "message": "Ticket must be a JSON object"}`.
 
 ```json
 {
@@ -938,7 +943,7 @@ The classifier is keyword-based. It looks at `subject + " " + description`, lowe
 
 ### Category keywords
 
-Each category has a keyword list. The category with the **most distinct matching keywords** wins. On a tie, the category listed first in this table wins. No matches → `other`.
+Each category has a keyword list. The category with the **most matching keywords** wins. On a tie, the category listed first in this table wins. No matches → `other`.
 
 | Order | Category | Keywords |
 |---|---|---|
@@ -948,7 +953,7 @@ Each category has a keyword list. The category with the **most distinct matching
 | 4 | `feature_request` | feature request, feature, enhancement, would be nice, would like, it would be great, add support, suggest, improvement, wish |
 | 5 | `technical_issue` | error, crash, crashes, crashing, not working, doesn't work, broken, fails, failed, failure, timeout, slow, freezes, exception, 500 |
 
-Keywords are counted independently, so overlapping phrases each count (e.g. "steps to reproduce" also matches "reproduce"; "charged" also matches "charge").
+Longer phrases are matched first and their text is consumed, so a phrase counts once: "steps to reproduce" does not also count as `reproduce` (a separate "reproduce" elsewhere in the text still does). Different words are separate matches, e.g. "charge" and "charged" in the same text both count.
 
 ### Priority keywords
 
@@ -979,13 +984,13 @@ With `n` = number of matched keywords for that decision, every value rounded to 
 |---|---|
 | `category_confidence` | `n = 0` → `0.30`; otherwise `min(0.95, 0.55 + 0.15 × n)` → 0.70, 0.85, 0.95 (cap) |
 | `priority_confidence` | no match (default `medium`) → `0.50`; otherwise `min(0.95, 0.65 + 0.10 × n)` where `n` counts matches at the winning level → 0.75, 0.85, 0.95 (cap) |
-| `confidence` | `(category_confidence + priority_confidence) / 2` |
+| `confidence` | `(category_confidence + priority_confidence) / 2`, computed in whole percent and rounded half up |
 
 Examples (from real responses):
 
 - No keywords at all → `0.30` / `0.50` → `confidence: 0.4`.
 - Three `technical_issue` keywords (`error`, `fails`, `500`) and two urgent keywords (`critical`, `production down`) → `0.95` / `0.85` → `confidence: 0.9`.
-- One `billing_question` keyword (`pricing`) and two low keywords (`minor`, `typo`; "not urgent" was ignored by negation) → `0.70` / `0.85` → `confidence: 0.77`.
+- One `billing_question` keyword (`pricing`) and two low keywords (`minor`, `typo`; "not urgent" was ignored by negation) → `0.70` / `0.85` → `confidence: 0.78` (the average is taken in whole percent, so 77.5% rounds up).
 
 ---
 

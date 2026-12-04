@@ -18,8 +18,20 @@ test('imports all 20 sample JSON tickets with tags and metadata intact', async (
   expect(stored.metadata).toEqual(source.metadata);
 });
 
-test('accepts an object with a "tickets" array', () => {
+test('accepts an object with a "tickets" array and normalizes flat metadata and string tags', () => {
   expect(parseJson(JSON.stringify({ tickets: [validTicket()] }))).toEqual([validTicket()]);
+
+  const [record] = parseJson(JSON.stringify([validTicket({
+    source: 'email', metadata_browser: 'Firefox', device_type: 'mobile', tags: 'vip; eu|beta',
+  })]));
+  expect(record.metadata).toEqual({ source: 'email', browser: 'Firefox', device_type: 'mobile' });
+  expect(record.tags).toEqual(['vip', 'eu', 'beta']);
+  expect(record).not.toHaveProperty('source');
+
+  // Nested metadata wins over flat keys; wrong types are kept for validation to report.
+  const [nested] = parseJson(JSON.stringify([validTicket({ source: 'chat', metadata: { source: 'phone' }, tags: 7 })]));
+  expect(nested.metadata).toEqual({ source: 'phone' });
+  expect(nested.tags).toBe(7);
 });
 
 test('reports invalid JSON records, including non-object entries', async () => {

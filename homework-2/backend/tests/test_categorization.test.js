@@ -48,6 +48,10 @@ test('whole-word matching and negation are respected', () => {
   expect(cls('debugging tips', 'any advice on debugging').category).toBe('other');
   expect(cls('Question', 'This is not urgent at all').priority).toBe('medium');
   expect(cls('Question', 'There is no security issue here').priority).toBe('medium');
+  // A phrase is counted once: "steps to reproduce" does not also count as "reproduce"...
+  expect(cls('Bug', 'Steps to reproduce: open the page').keywords_found).toEqual(['steps to reproduce', 'bug']);
+  // ...but a separate occurrence still does.
+  expect(cls('Steps to reproduce', 'I can reproduce it').keywords_found).toEqual(['steps to reproduce', 'reproduce']);
 });
 
 test('confidence is in 0..1 and grows with more matching keywords', () => {
@@ -59,6 +63,9 @@ test('confidence is in 0..1 and grows with more matching keywords', () => {
   }
   expect(many.confidence).toBeGreaterThan(one.confidence);
   expect(many.category_confidence).toBe(0.95);
+  // 0.70 and 0.85 average to 0.775, which must round to 0.78 (not 0.77 from float error).
+  const mixed = cls('Pricing question', 'just a minor typo');
+  expect([mixed.category_confidence, mixed.priority_confidence, mixed.confidence]).toEqual([0.7, 0.85, 0.78]);
   expect(new Set(many.keywords_found).size).toBe(many.keywords_found.length);
 });
 
@@ -71,6 +78,10 @@ test('auto-classify stores the result, manual override is flagged and re-classif
   const classified = (await request(app).get(`/tickets/${t.id}`)).body;
   expect(classified.category).toBe('billing_question');
   expect(classified.classification).toMatchObject({ category: 'billing_question', overridden: false });
+
+  // Same values with surrounding spaces are not an override.
+  const same = (await request(app).put(`/tickets/${t.id}`).send({ priority: ' medium ', category: 'billing_question ' })).body;
+  expect(same.classification.overridden).toBe(false);
 
   const overridden = (await request(app).put(`/tickets/${t.id}`).send({ priority: 'urgent', category: 'billing_question' })).body;
   expect(overridden.priority).toBe('urgent');

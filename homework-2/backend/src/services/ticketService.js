@@ -88,7 +88,8 @@ function update(id, input) {
   const errors = validateTicket(updated);
   if (errors.length) throw new ValidationError(errors);
 
-  const changed = ['category', 'priority'].filter((f) => input[f] !== undefined && input[f] !== existing[f]);
+  // Compare the merged (trimmed) values, so " high " vs "high" is not an override.
+  const changed = ['category', 'priority'].filter((f) => updated[f] !== existing[f]);
   if (existing.classification && changed.length) {
     updated.classification = {
       ...existing.classification,

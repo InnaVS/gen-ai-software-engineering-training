@@ -19,7 +19,7 @@
     "customer_name": "Wrong Types",
     "subject": "Wrong field types",
     "description": "Tags must be an array of strings and metadata an object.",
-    "tags": "not-an-array",
+    "tags": 42,
     "metadata": { "source": "carrier_pigeon", "device_type": "smartwatch" }
   },
   {

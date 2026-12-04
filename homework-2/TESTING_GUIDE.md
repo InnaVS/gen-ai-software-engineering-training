@@ -74,8 +74,8 @@ Each test file resets the in-memory store before every test, so tests do not dep
 | Check | Result |
 |---|---|
 | `npm test` | 8 of 8 suites passed, 56 of 56 tests passed |
-| Coverage: statements | 98.83% (threshold 85%) |
-| Coverage: branches | 94.16% (threshold 85%) |
+| Coverage: statements | 98.93% (threshold 85%) |
+| Coverage: branches | 94.83% (threshold 85%) |
 | Coverage: functions | 100% (threshold 85%) |
 | Coverage: lines | 100% (threshold 85%) |
 

@@ -68,6 +68,32 @@ function normalizeRecord(raw) {
   return record;
 }
 
+/**
+ * Lighter normalization for JSON records: keeps value types (so wrong types
+ * are still reported by validation) but accepts the same conveniences as
+ * CSV/XML: flat source/browser/device_type (or metadata_*) keys and tags as a
+ * "a;b" string. Non-object entries are passed through for validation to reject.
+ */
+function normalizeJsonRecord(raw) {
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) return raw;
+  const { source, browser, device_type: deviceType, metadata_source: mSource,
+    metadata_browser: mBrowser, metadata_device_type: mDeviceType, ...rest } = raw;
+  const record = { ...rest };
+
+  const flat = { source: source ?? mSource, browser: browser ?? mBrowser, device_type: deviceType ?? mDeviceType };
+  const hasFlat = Object.values(flat).some((v) => v !== undefined);
+  if (hasFlat && (raw.metadata === undefined || raw.metadata === null || typeof raw.metadata === 'object')) {
+    const nested = raw.metadata && !Array.isArray(raw.metadata) ? raw.metadata : {};
+    const merged = { ...nested };
+    for (const [key, value] of Object.entries(flat)) {
+      if (value !== undefined && merged[key] === undefined) merged[key] = value;
+    }
+    record.metadata = merged;
+  }
+  if (typeof raw.tags === 'string') record.tags = splitTags(raw.tags);
+  return record;
+}
+
 function parseCsv(text) {
   let rows;
   try {
@@ -94,7 +120,7 @@ function parseJson(text) {
   if (!Array.isArray(data)) {
     throw new ImportFormatError('JSON must be an array of tickets or an object with a "tickets" array');
   }
-  return data;
+  return data.map(normalizeJsonRecord);
 }
 
 function parseXml(text) {
@@ -146,6 +172,7 @@ module.exports = {
   ImportFormatError,
   SUPPORTED_FORMATS,
   normalizeRecord,
+  normalizeJsonRecord,
   parseCsv,
   parseJson,
   parseXml,

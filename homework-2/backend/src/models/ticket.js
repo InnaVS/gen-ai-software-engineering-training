@@ -112,6 +112,7 @@ function pickWritable(input) {
       out[field] = typeof input[field] === 'string' ? input[field].trim() : input[field];
     }
   }
+  if (out.assigned_to === '') out.assigned_to = null; // blank assignee = unassigned
   return out;
 }
 

@@ -52,18 +52,44 @@ function escapeRegExp(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/** Regexes are built once per keyword and reused across calls. */
+const patternCache = new Map();
+
 /**
- * Match whole words/phrases only, so "bug" does not fire on "debugging".
+ * Whole word/phrase only, so "bug" does not fire on "debugging".
  * A keyword directly negated ("not urgent", "no security issue") is ignored.
  */
-function findKeywords(text, keywords) {
-  return keywords.filter((kw) => new RegExp(
-    `(?<!\\b(?:not|no|never)\\s)(?<![a-z0-9])${escapeRegExp(kw)}(?![a-z0-9])`,
-  ).test(text));
+function patternFor(keyword) {
+  if (!patternCache.has(keyword)) {
+    patternCache.set(keyword, new RegExp(
+      `(?<!\\b(?:not|no|never)\\s)(?<![a-z0-9])${escapeRegExp(keyword)}(?![a-z0-9])`, 'g',
+    ));
+  }
+  return patternCache.get(keyword);
 }
 
+/**
+ * Find the keywords present in the text. Longer phrases are matched first and
+ * their text is masked, so a phrase is counted once: "steps to reproduce" does
+ * not also count as "reproduce" (a separate "reproduce" elsewhere still does).
+ * Returns matches in the keyword list's original order.
+ */
+function findKeywords(text, keywords) {
+  let remaining = text;
+  const found = new Set();
+  [...keywords].sort((a, b) => b.length - a.length).forEach((keyword) => {
+    const masked = remaining.replace(patternFor(keyword), (match) => '#'.repeat(match.length));
+    if (masked !== remaining) {
+      found.add(keyword);
+      remaining = masked;
+    }
+  });
+  return keywords.filter((keyword) => found.has(keyword));
+}
+
+/** Round to 2 decimals; EPSILON avoids float artefacts such as 0.285 -> 0.28. */
 function round2(n) {
-  return Math.round(n * 100) / 100;
+  return Math.round((n + Number.EPSILON) * 100) / 100;
 }
 
 function classifyCategory(text) {
@@ -108,7 +134,8 @@ function classify({ subject = '', description = '' } = {}) {
   return {
     category: cat.category,
     priority: prio.priority,
-    confidence: round2((cat.confidence + prio.confidence) / 2),
+    // Average in whole percent so 0.70 and 0.85 give 0.78, not 0.77 (0.7749999... in floating point).
+    confidence: Math.round((Math.round(cat.confidence * 100) + Math.round(prio.confidence * 100)) / 2) / 100,
     category_confidence: cat.confidence,
     priority_confidence: prio.confidence,
     reasoning,

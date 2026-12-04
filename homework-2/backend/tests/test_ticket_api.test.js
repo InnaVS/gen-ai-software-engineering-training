@@ -82,8 +82,9 @@ test('PUT /tickets/:id updates fields and manages resolved_at', async () => {
   const closed = await request(app).put(`/tickets/${created.id}`).send({ status: 'closed' });
   expect(closed.body.resolved_at).toBe(resolved.body.resolved_at);
 
-  const reopened = await request(app).put(`/tickets/${created.id}`).send({ status: 'in_progress' });
+  const reopened = await request(app).put(`/tickets/${created.id}`).send({ status: 'in_progress', assigned_to: '  ' });
   expect(reopened.body.resolved_at).toBeNull();
+  expect(reopened.body.assigned_to).toBeNull(); // blank assignee = unassigned, same as on create
 });
 
 test('PUT /tickets/:id rejects invalid updates (400) and unknown ids (404)', async () => {

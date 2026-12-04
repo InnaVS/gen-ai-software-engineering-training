@@ -14,7 +14,7 @@ A customer support ticket system that imports tickets from **CSV, JSON and XML**
 |------|-------|
 | REST API | Node.js 18+, Express 5, Multer, csv-parse, fast-xml-parser |
 | Front-end | React 19, Vite 6, React Router 7, hand-written CSS design system |
-| Tests | Jest 30 + Supertest: **56 tests, 98.8% statements / 94.2% branches / 100% lines** |
+| Tests | Jest 30 + Supertest: **56 tests, 98.9% statements / 94.8% branches / 100% lines** |
 | Storage | In-memory (no database), resets on restart |
 
 ### ✨ Features
@@ -93,7 +93,7 @@ npm run test:bench       # performance benchmarks table
 | `test_integration` | 5 | Lifecycle, import + classify, 25+ concurrent requests, combined filters |
 | `test_performance` | 5 | Throughput benchmarks |
 
-Coverage: **98.83% statements · 94.16% branches · 100% functions · 100% lines** ([screenshot](docs/screenshots/test_coverage.png)). Details, fixtures and the manual QA checklist are in [TESTING_GUIDE.md](TESTING_GUIDE.md).
+Coverage: **98.93% statements · 94.83% branches · 100% functions · 100% lines** ([screenshot](docs/screenshots/test_coverage.png)). Details, fixtures and the manual QA checklist are in [TESTING_GUIDE.md](TESTING_GUIDE.md).
 
 ---
 
@@ -200,6 +200,12 @@ The work followed a **Context → Model → Prompt** loop:
 - Vite 8 needs Node 20.19+, but the local machine has Node 20.11, so the project uses Vite 6.
 - The colour contrast of the chosen design was measured, and the accent was darkened to meet WCAG AA.
 - An empty `<tickets></tickets>` XML file was rejected as a wrong root. It now imports as zero records.
+- The documentation sub-agents read the code closely and flagged edge cases, which were then fixed with regression tests:
+  - JSON import now accepts the same flat metadata keys and string tags as CSV and XML.
+  - Spaces around a value (`" high "`) no longer register as a manual override.
+  - A blank assignee is stored as "unassigned" on update, as it already was on create.
+  - Overlapping phrases ("steps to reproduce" / "reproduce") no longer inflate confidence.
+  - A floating-point rounding slip (0.775 → 0.77) now rounds correctly to 0.78.
 
 ---
 

@@ -7,7 +7,7 @@ A ticket management API with multi-format bulk import and keyword-based auto-cla
 | Backend | Node.js 18+, Express 5 (CommonJS), multer, csv-parse, fast-xml-parser |
 | Frontend | React 19, Vite 6, React Router 7, plain CSS design system (light/dark tokens) |
 | Storage | In-memory `Map` + append-only classification log array (no database) |
-| Tests | Jest + Supertest: 56 tests, about 99% statements / 94% branches |
+| Tests | Jest + Supertest: 56 tests, about 99% statements / 95% branches |
 
 ---
 
@@ -198,10 +198,10 @@ sequenceDiagram
 | Aspect | Rule |
 |---|---|
 | Input | `subject + " " + description`, lower-cased |
-| Matching | Whole word/phrase (`(?<![a-z0-9])kw(?![a-z0-9])`), so `bug` does not match `debugging`; skipped when directly preceded by `not `, `no ` or `never ` |
+| Matching | Whole word/phrase (`(?<![a-z0-9])kw(?![a-z0-9])`), so `bug` does not match `debugging`; skipped when directly preceded by `not `, `no ` or `never `. Longer phrases match first and their text is masked, so "steps to reproduce" is not also counted as `reproduce` |
 | Category | Most matched keywords wins; ties go to the earlier list (`bug_report`, `account_access`, `billing_question`, `feature_request`, `technical_issue`); none -> `other` |
 | Priority | First level with any match in order `urgent`, `high`, `low`; none -> `medium` |
-| Confidence | Category: 0.3 if none, else `min(0.95, 0.55 + 0.15n)`. Priority: 0.5 if default, else `min(0.95, 0.65 + 0.1n)`. Overall: average, 2 decimals |
+| Confidence | Category: 0.3 if none, else `min(0.95, 0.55 + 0.15n)`. Priority: 0.5 if default, else `min(0.95, 0.65 + 0.1n)`. Overall: average in whole percent, rounded half up |
 
 ---
 
@@ -261,7 +261,7 @@ Numbers are from a single local run; treat them as order-of-magnitude.
 | Area | Today | Limit | What would change |
 |---|---|---|---|
 | Listing / filtering | `O(n)` scan over all tickets, substring `search` | Grows linearly; returns the full result set | Database with indexes on filter fields, full-text index for search, server-side pagination and sorting |
-| Classification | One `RegExp` built per keyword per call (61 category + up to 21 priority) | Fine for thousands per second | Precompile regexes once at module load |
+| Classification | 82 keyword regexes, compiled once and cached; each call scans the text once per keyword | Fine for thousands per second | One combined regex per category, or an indexed tokenizer for very large keyword sets |
 | Import | Whole file in memory (multer buffer + parsed array), synchronous parsers | 5 MB cap; blocks the event loop during parse | Streaming CSV/XML parsing, background job with progress, batched inserts |
 | Decision log | Unbounded in-memory array; per-ticket lookup is a full scan | Memory grows forever | Persist to a table indexed by `ticket_id`, with retention |
 | Scaling out | State lives in one process | Cannot run multiple instances | External store (PostgreSQL / Redis) makes the API stateless |
@@ -274,7 +274,7 @@ Numbers are from a single local run; treat them as order-of-magnitude.
 2. Authentication and role-based authorization (agent vs admin); restrict CORS to the UI origin.
 3. Server-side pagination, sorting and total counts on `GET /tickets`.
 4. Streaming import for large files, async job status endpoint, optional all-or-nothing mode.
-5. Classifier: precompiled regexes, configurable keyword lists, broader negation handling; optionally an ML/LLM classifier behind the same `classify()` contract, keeping the keyword engine as a fallback and for explainability.
+5. Classifier: configurable keyword lists, broader negation handling ("not very urgent"); optionally an ML/LLM classifier behind the same `classify()` contract, keeping the keyword engine as a fallback and for explainability.
 6. Use manual-override log entries as labelled data to measure and tune classifier accuracy.
 7. Rate limiting, request ids in logs, structured JSON logging.
 8. Share validation rules between frontend and backend (one schema package) to remove duplication.
