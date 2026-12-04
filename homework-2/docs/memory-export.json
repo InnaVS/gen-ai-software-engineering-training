@@ -1,0 +1,44 @@
+{
+  "plugin": "claude-mem",
+  "version": "17.2.4",
+  "project": "gen-ai-software-engineering-training",
+  "exported_at": "2026-12-05",
+  "entries": [
+    {
+      "id": 3,
+      "title": "HW2 tech stack and layout",
+      "text": "Homework 2 (Intelligent Customer Support System) lives in homework-2/. Backend: Node.js + Express 5 (CommonJS), Multer memory uploads (5 MB), csv-parse, fast-xml-parser, in-memory Map store, app factory createApp() in src/app.js for Supertest, server on port 3000. Front-end: React 19 + React Router 7 + Vite 6 in homework-2/frontend (port 5173), Vite proxies /api/* to the backend and strips the prefix. Tests: Jest 30 + Supertest. Branch: homework-2-submission.",
+      "created_at": "2026-12-04T23:07:55.237Z"
+    },
+    {
+      "id": 4,
+      "title": "HW2 ticket model and validation rules",
+      "text": "Ticket fields: id (UUID), customer_id, customer_email (valid email), customer_name, subject (1-200 chars), description (10-2000 chars), category (account_access|technical_issue|billing_question|feature_request|bug_report|other, default other), priority (urgent|high|medium|low, default medium), status (new|in_progress|waiting_customer|resolved|closed, default new), created_at, updated_at, resolved_at (set when status enters resolved/closed, cleared on reopen), assigned_to (blank -> null), tags[], metadata {source: web_form|email|api|chat|phone, browser, device_type: desktop|mobile|tablet}. validateTicket returns [{field,message}]; errors are returned as {error, details}.",
+      "created_at": "2026-12-04T23:07:55.294Z"
+    },
+    {
+      "id": 5,
+      "title": "HW2 API endpoint map",
+      "text": "POST /tickets (201, ?auto_classify=true), POST /tickets/import (multipart field \"file\" or raw body; CSV/JSON/XML detected by extension, MIME or ?format=; returns {format,total,successful,failed,errors[{record,errors}],created_ids}; 201 if any succeeded else 400), GET /tickets (filters category, priority, status, assigned_to, customer_id, search), GET /tickets/:id (404 if missing), PUT /tickets/:id, DELETE /tickets/:id (204), POST /tickets/:id/auto-classify, GET /tickets/:id/classification-log, GET /classification-log, GET /health.",
+      "created_at": "2026-12-04T23:07:55.323Z"
+    },
+    {
+      "id": 6,
+      "title": "HW2 classification heuristics",
+      "text": "classifier.js uses keyword lists per category and priority. Whole-word regex matching, negation lookbehind so \"not urgent\"/\"no security issue\" do not count, longer phrases matched first and masked so \"steps to reproduce\" is not also counted as \"reproduce\". Priority: urgent keywords (cannot access, critical, production down, security) > high (important, blocking, asap) > low (minor, cosmetic, suggestion) > default medium. Category confidence min(.95,.55+.15n) or 0.3 for other; priority confidence min(.95,.65+.1n) or 0.5; overall = average rounded to whole percent. A PUT that changes category/priority marks classification.overridden; every decision is logged.",
+      "created_at": "2026-12-04T23:07:55.345Z"
+    },
+    {
+      "id": 7,
+      "title": "HW2 pitfalls and decisions",
+      "text": "Pitfalls found: Vite 8 needs Node >=20.19 but machine has Node 20.11, so use vite@^6 and @vitejs/plugin-react@^4. Empty <tickets></tickets> XML parses to \"\" and must import as 0 records. JSON import must accept flat metadata keys and \"a;b\" string tags like CSV/XML. Values with surrounding spaces must not count as manual override. claude-mem needs Bun installed globally or its worker records nothing. UI design: \"Soft\" theme with coral accent #d4441c (WCAG AA).",
+      "created_at": "2026-12-04T23:07:55.364Z"
+    },
+    {
+      "id": 8,
+      "title": "HW2 how to run and test",
+      "text": "Backend: cd homework-2/backend && npm install && npm start (port 3000). Front-end: cd homework-2/frontend && npm install && npm run dev (port 5173). Tests: npm test (56 tests: api 11, model 9, csv 6, json 5, xml 5, categorization 10, integration 5, performance 5), npm run test:coverage (threshold 85%; currently 98.93% statements, 94.83% branches), npm run test:bench, npm run generate:samples (50 CSV, 20 JSON, 30 XML fixtures in backend/tests/fixtures).",
+      "created_at": "2026-12-04T23:07:55.384Z"
+    }
+  ]
+}

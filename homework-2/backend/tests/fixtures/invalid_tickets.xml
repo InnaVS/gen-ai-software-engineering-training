@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tickets>
+  <ticket>
+    <customer_id>CUST-1</customer_id>
+    <customer_email>valid.user@example.com</customer_email>
+    <customer_name>Valid User</customer_name>
+    <subject>Valid ticket</subject>
+    <description>This record is valid and should be imported.</description>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-2</customer_id>
+    <customer_email>broken@</customer_email>
+    <customer_name>Bad Email</customer_name>
+    <subject>Bad email</subject>
+    <description>The email has no domain part after the at-sign.</description>
+  </ticket>
+  <ticket>
+    <customer_id>CUST-3</customer_id>
+    <customer_email>enum@example.com</customer_email>
+    <customer_name>Bad Enums</customer_name>
+    <subject>Invalid enums</subject>
+    <description>Priority and device type are not allowed values.</description>
+    <priority>whenever</priority>
+    <metadata><device_type>fridge</device_type></metadata>
+  </ticket>
+  <ticket>
+    <customer_email>missing@example.com</customer_email>
+    <subject>Missing fields</subject>
+    <description>short</description>
+  </ticket>
+</tickets>
