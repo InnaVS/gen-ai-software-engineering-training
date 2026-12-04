@@ -149,6 +149,7 @@ homework-2/
 │       └── styles.css        # design tokens, light/dark themes
 └── docs/
     ├── memory-setup.md       # memory plugin setup & evidence
+    ├── memory-export.json    # sanitised claude-mem entries
     └── screenshots/
 ```
 
@@ -172,10 +173,12 @@ Each sub-agent was given the audience, the required sections and the relevant so
 
 The project used **[claude-mem](https://github.com/thedotmack/claude-mem)**, a persistent memory plugin for Claude Code, so that project context carried over between chat sessions.
 
-- **Install:** `/plugin marketplace add thedotmack/claude-mem`, then `/plugin install claude-mem` (run in the terminal version of Claude Code, because the VS Code panel has no `/plugin` command), then restart Claude Code.
-- **Requirement:** claude-mem's background worker needs the [Bun](https://bun.sh) runtime (`curl -fsSL https://bun.sh/install | bash`). Without Bun, the plugin installs but records nothing. This came up during setup.
-- **Stored:** tech stack, ticket model rules, endpoint map, classification heuristics, recurring pitfalls (Node/Vite version, `/api` proxy, XML edge cases) and how to run the app and tests.
+- **Install:** `npx claude-mem install` with Node 22+ on `PATH` (the installer fails on Node 20.11), then restart Claude Code. In the terminal version of Claude Code, `/plugin install claude-mem` also works.
+- **Requirement:** claude-mem's background worker needs the [Bun](https://bun.sh) runtime (`curl -fsSL https://bun.sh/install | bash`). Without Bun, the plugin installs but records nothing. Both version issues came up during setup.
+- **Stored:** 6 durable entries: tech stack, ticket model rules, endpoint map, classification heuristics, pitfalls and decisions, and how to run the app and tests. A sanitised copy is in [docs/memory-export.json](docs/memory-export.json).
 - **Used:** a fresh session recalled this context without the project being pasted in again.
+
+![claude-mem memory entries](docs/screenshots/memory_entries.png)
 
 Memory lives in `~/.claude-mem` on the local machine (outside the repo), so the full setup, what was stored, how a teammate can reproduce it, and screenshots are in **[docs/memory-setup.md](docs/memory-setup.md)**.
 
