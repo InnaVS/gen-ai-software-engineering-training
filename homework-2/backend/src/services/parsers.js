@@ -109,10 +109,11 @@ function parseXml(text) {
     isArray: (name, jpath) => jpath === 'tickets.ticket' || name === 'tag',
   });
   const doc = parser.parse(text);
-  if (!doc || typeof doc.tickets !== 'object' || doc.tickets === null) {
+  if (!Object.prototype.hasOwnProperty.call(doc, 'tickets')) {
     throw new ImportFormatError('XML root element must be <tickets> containing <ticket> elements');
   }
-  return (doc.tickets.ticket || []).map(normalizeRecord);
+  // An empty <tickets></tickets> parses to '' rather than an object.
+  return (doc.tickets?.ticket || []).map(normalizeRecord);
 }
 
 /** Work out the format from an explicit hint, the file name or the MIME type. */
